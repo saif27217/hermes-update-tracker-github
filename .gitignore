@@ -1,0 +1,22 @@
+# Hermes Update Tracker — gitignore
+#
+# Real runtime artifacts (logs, locks, local state) are NEVER pushed.
+# Only the .example / .template versions are tracked.
+
+# Runtime state
+*.lock
+updater/state/last_run.state
+updater/state/updater.lock
+updater/logs/*.log
+
+# Local config (keep .template checked in, ignore real one)
+updater/config.cfg
+!updater/config.cfg.template
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*~

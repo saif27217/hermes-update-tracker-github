@@ -1,0 +1,42 @@
+# ───────────────────────────────────────────────────────────
+# Hermes Updater — Configuration template
+# Copy this to ~/.hermes/updater/config.cfg and edit values.
+# OR keep it where it is and let updater export paths via env.
+# ───────────────────────────────────────────────────────────
+
+# ── Local Hermes install ──
+HERMES_REPO="${HERMES_REPO:-/home/sak/.hermes/hermes-agent}"
+
+# ── GitHub repo & branch to monitor ──
+GITHUB_REPO="${GITHUB_REPO:-NousResearch/hermes-agent}"
+GITHUB_BRANCH="${GITHUB_BRANCH:-main}"
+
+# ── GitHub API token (OPTIONAL but recommended for public repos)
+#    Unauthenticated: 60 req/hr · Authenticated: 5000 req/hr
+#    Create at: https://github.com/settings/tokens (no scopes needed for public)
+#    Leave empty for unauthenticated.
+GITHUB_TOKEN="${GITHUB_TOKEN:-}"
+
+# ── Telegram (auto-sourced from ~/.hermes/.env if present)
+TELEGRAM_BOT_TOKEN="${TELEGRAM_BOT_TOKEN:-}"
+TELEGRAM_CHAT_ID="${TELEGRAM_CHAT_ID:-${TELEGRAM_HOME_CHANNEL:-}}}"
+# Optional: numeric forum-topic / thread ID
+TELEGRAM_THREAD_ID="${TELEGRAM_THREAD_ID:-${TELEGRAM_HOME_CHANNEL_THREAD_ID:-}}"
+
+# ── Paths (override only if you have non-default install) ──
+UPDATER_HOME="${UPDATER_HOME:-/home/sak/.hermes/updater}"
+STATE_DIR="${UPDATER_HOME}/state"
+LOG_DIR="${UPDATER_HOME}/logs"
+LIB_DIR="${UPDATER_HOME}/lib"
+
+LOG_FILE="${LOG_DIR}/updater.log"
+ERROR_LOG="${LOG_DIR}/errors.log"
+STATE_FILE="${STATE_DIR}/last_run.state"
+
+# ── Behaviour ──
+LOOKBACK_SECONDS=86400          # 24h window for commit fetch
+CURL_TIMEOUT=20                 # Seconds before curl gives up
+MAX_RETRIES=3                   # API / git operation retries
+RETRY_DELAY=5                   # Seconds between retries
+GIT_FETCH_DEPTH=200000          # Depth for git fetch (covers ~2yr of commits)
+PER_PAGE=100                    # GitHub API items per page (max 100)

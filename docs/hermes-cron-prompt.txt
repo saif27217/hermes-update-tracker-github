@@ -1,0 +1,39 @@
+Prompt to register the updater in Hermes's built-in cron scheduler.
+This file is documentation — copy the prompt below into `hermes cron` (or
+the equivalent MCP tool) to create the scheduled job.
+
+---
+
+Daily Hermes upstream monitor. Runs at 03:00 UTC (08:30 AM IST) and
+delivers a Telegram summary of NousResearch/hermes-agent activity.
+
+Script path: /home/sak/.hermes/updater/hermes-updater.sh
+
+The script:
+- fetches upstream commits from origin/main
+- counts how many commits local is behind
+- analyzes commits for breaking changes, security fixes, telegram/memory/gateway/provider/multi-agent/etc.
+- skips sending (silent mode) when nothing has changed since the last run
+- otherwise formats a Telegram HTML message with notable commits and sends it
+
+On success: exit 0, log to /home/sak/.hermes/updater/logs/updater.log
+On failure: non-zero exit, log to errors.log. Telegram retry is built in.
+
+Do not modify the script. Do not re-fetch — the script does that.
+Just run it.
+
+Cron schedule: 30 8 * * *  (every day at 08:30 IST = 03:00 UTC)
+Delivery: origin (auto → Telegram home channel)
+
+---
+
+# Equivalent `cronjob` tool call:
+#
+#   cronjob(
+#     action="create",
+#     schedule="30 8 * * *",
+#     prompt="<the text above>",
+#     name="hermes-upstream-daily",
+#     deliver="origin",
+#     script="/home/sak/.hermes/updater/hermes-updater.sh"
+#   )
